@@ -1,0 +1,159 @@
+A.Directory structure (/home, /var, /etc, /usr, /tmp)
+
+These directories are part of the Linux root directory structure (everything starts from /), and each has a specific job.'/' -> this is root directry
+
+Linux Directory Structure — Key Folders
+(From the perspective of AWS/Linux server usage)
+
+1. /home — Your personal storage space
+This is where user-specific files live.
+Each user gets their own subdirectory:
+/home/alex
+/home/john
+Think of it like “My Documents” on Windows.
+AWS example: If you create a new user ec2-user or ubuntu, their files & SSH keys will live in /home/ec2-user/ or /home/ubuntu/.
+
+
+2. /var — “Variable” data
+Stores files that change frequently (logs, cache, spool files).
+Key subfolders:
+/var/log → System & application logs (syslog, messages, secure, etc.)
+/var/mail → Emails for local users
+/var/lib → Application state data
+AWS example: If an Apache web server is logging requests, those logs will be in /var/log/httpd/ or /var/log/apache2/.
+
+
+3. /etc — System configuration brain 
+Contains system-wide config files for services & applications.
+Examples:
+/etc/passwd → User account info
+/etc/ssh/sshd_config → SSH server settings
+/etc/fstab → Disk mount info
+AWS example: If you want to change the SSH port for an EC2 instance, you edit /etc/ssh/sshd_config.
+
+
+4. /usr — Installed software & libraries
+Read-only user applications (not personal files, but shared programs).
+Key subfolders:
+/usr/bin → User commands like ls, cp, nano
+/usr/lib → Libraries for these commands
+/usr/share → Shared files like icons, documentation
+AWS example: If you install nginx via yum or apt, its binaries will often go to /usr/sbin/ and configs to /etc/nginx/.
+
+
+5. /tmp — Temporary files
+Stores short-lived files, often deleted on reboot.
+Any user or app can create temp files here.
+AWS example: If you upload a large file temporarily during a deployment script, it might go into /tmp/.
+
+
+Quick Memory Tip:
+/home  → Home sweet home (user files)
+/var   → Variable data (logs, caches)
+/etc   → Everything to configure (system configs)
+/usr   → User programs (installed software)
+/tmp   → Temporary space
+
+-------------------------------------------------------------------------------------------
+
+
+B.Navigating in Linux — cd, pwd, ls, tree
+When working on a Linux server (like AWS EC2), you'll spend a lot of time moving between directories and viewing their contents.
+
+1.cd — Change Directory
+Moves you from your current directory to another location.
+Examples:
+cd /path/to/directory → Move to a specific folder
+cd .. → Move one level up
+cd ~ → Go to your home directory
+cd /etc → Go to the /etc folder
+AWS Example: If you want to edit the SSH configuration, you might:
+cd /etc/ssh
+
+2.pwd — Print Working Directory
+Shows the full path of your current location.
+Example:
+pwd
+Output might be: /home/ec2-user/project
+AWS Example: Useful when you’re deep in folders and want to confirm where you are before editing files.
+
+3.ls — List Directory Contents
+Shows files and directories inside the current folder.
+Common options:
+ls → Basic listing
+ls -l → Long listing with details (permissions, owner, size, date)
+ls -a → Show hidden files (starting with .)
+ls -lh → Human-readable sizes
+AWS Example: To check if index.html exists in /var/www/html:
+cd /var/www/html
+ls -l
+
+4.tree — View Directory Tree Structure
+Displays files and folders in a tree-like format.
+Example:
+tree /path/to/directory
+Output example:
+project/
+├── index.html
+├── style.css
+└── images/
+└── logo.png
+AWS Example: To see the structure of the Nginx configuration folder:
+tree /etc/nginx
+
+
+Quick Tip:
+You can combine commands with &&:
+cd /etc && ls -l
+This changes directory to /etc and lists its contents in one line.
+
+-------------------------------------------------------------------------------------------
+
+
+C.Creating, moving, copying, deleting files & folders (cp, mv, rm, mkdir, touch)
+
+1. touch — Create an empty file
+Used to create a new, empty file or update an existing file’s timestamp.
+Examples:
+touch file.txt → Create a file named file.txt
+touch notes.txt report.txt → Create multiple files at once
+AWS Example: Create a configuration file:
+touch /home/ec2-user/config.txt
+
+2. mkdir — Make a directory (folder)
+Used to create a new folder.
+Examples:
+mkdir myfolder → Create a folder named myfolder
+mkdir -p project/src → Create nested folders (src inside project)
+AWS Example: Make a logs directory for your application:
+mkdir /var/www/app/logs
+
+3. cp — Copy files or directories
+Used to make a duplicate of files/folders.
+Examples:
+cp file.txt backup.txt → Copy file.txt to backup.txt
+cp file.txt /home/user/ → Copy file.txt into another folder
+cp -r folder/ backup/ → Copy an entire folder (-r = recursive)
+AWS Example: Copy web config file before editing:
+cp /etc/nginx/nginx.conf /etc/nginx/nginx.conf.bak
+
+4. mv — Move or rename files/folders
+Moves a file/folder to a new location or renames it.
+Examples:
+mv file.txt /home/user/ → Move file.txt to another folder
+mv oldname.txt newname.txt → Rename a file
+AWS Example: Move logs to an archive folder:
+mv /var/log/app.log /var/log/archive/
+
+5. rm — Remove (delete) files/folders
+Deletes files or folders permanently (no recycle bin).
+Examples:
+rm file.txt → Delete a file
+rm -r folder/ → Delete a folder and its contents
+rm -rf folder/ → Force delete without confirmation (-f)
+AWS Example: Delete old backup files:
+rm -rf /home/ec2-user/old_backups/
+
+-------------------------------------------------------------------------------------------
+
+D.Viewing files (cat, less, more, head, tail)
