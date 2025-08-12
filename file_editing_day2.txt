@@ -1,0 +1,129 @@
+A.Using nano or vim to edit configuration files
+1.nano — Beginner-friendly text editor
+Simple to use and ideal if you’re new.
+Open a file:
+nginx
+nano filename
+Example:
+bash
+nano /etc/nginx/nginx.conf
+Navigation & commands:
+Arrow keys → Move around
+Ctrl + O → Save (Write Out)
+Enter → Confirm file name
+Ctrl + X → Exit
+Ctrl + K → Cut line
+Ctrl + U → Paste line
+
+
+2.vim — Advanced, powerful editor
+Has two main modes:
+Normal mode → Navigate & run commands
+Insert mode → Type and edit text
+Open a file:
+nginx
+vim filename
+Example:
+bash
+vim /etc/ssh/sshd_config
+Basic workflow:
+Open file
+Press i → Go to insert mode
+Make changes
+Press Esc → Go back to normal mode
+Save & exit:
+:wq → Write and quit
+:q! → Quit without saving
+AWS Example:
+If you’re setting up an EC2 instance and need to change SSH settings:
+bash
+sudo nano /etc/ssh/sshd_config
+or
+bash
+sudo vim /etc/ssh/sshd_config
+Then restart SSH service:
+nginx
+sudo systemctl restart sshd
+
+
+-------------------------------------------------------------------------------------------
+
+B.Searching inside files (grep, find)
+
+1. grep — Search for text inside files
+Syntax:
+perl
+grep "pattern" filename
+Examples:
+perl
+grep "error" /var/log/syslog         # Search for the word 'error'
+grep -i "warning" logfile.txt        # Case-insensitive search
+grep -n "server" config.txt          # Show line numbers
+grep -r "Listen" /etc/httpd/         # Search recursively in a directory
+AWS Example:
+Find “AccessDenied” errors in an S3 CLI log:
+lua
+grep "AccessDenied" aws_cli.log
+
+2. find — Locate files and folders
+Syntax:
+find [path] [options] [expression]
+Examples:
+bash
+find / -name file.txt                # Find file by name
+find /etc -type f -name "*.conf"     # Find all .conf files in /etc
+find /var/log -type f -mtime -1      # Find files modified in the last 1 day
+find . -type d -name "backup"        # Find directory named backup
+AWS Example:
+Find your Nginx configuration files:
+bash
+find /etc/nginx -type f -name "*.conf"
+
+
+-------------------------------------------------------------------------------------------
+
+C.Redirection & pipes (>, >>, |, <)
+1. Output Redirection: >
+Purpose: Sends the output of a command to a file (overwrites file if it exists).
+Syntax:
+bash
+command > filename
+Example:
+bash
+ls > files.txt
+Saves the output of ls into files.txt.
+If files.txt already exists, it will replace its content.
+
+2. Append Output: >>
+Purpose: Sends the output to a file without overwriting (appends at the end).
+Syntax:
+bash
+command >> filename
+Example:
+bash
+echo "New entry" >> notes.txt
+Adds "New entry" at the end of notes.txt.
+
+3. Input Redirection: <
+Purpose: Takes input for a command from a file instead of keyboard.
+Syntax:
+bash
+command < filename
+Example:
+bash
+sort < names.txt
+Sorts the contents of names.txt and shows on screen.
+
+4. Pipe: |
+Purpose: Sends the output of one command as input to another.
+Syntax:
+bash
+command1 | command2
+Example:
+bash
+ls | grep ".txt"
+Lists files, then grep filters only .txt files.
+Extra Tip — Combine Redirection & Pipes
+bash
+ls | grep ".txt" > txt_files.txt
+Filters .txt files from ls output and saves them in txt_files.txt.
