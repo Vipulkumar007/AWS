@@ -157,3 +157,136 @@ rm -rf /home/ec2-user/old_backups/
 -------------------------------------------------------------------------------------------
 
 D.Viewing files (cat, less, more, head, tail)
+
+1. cat — View the whole file at once
+Displays the contents of a file in the terminal.
+Examples:
+cat file.txt → Show file.txt contents
+cat file1.txt file2.txt → Show both files one after another
+AWS Example: View Nginx config quickly:
+cat /etc/nginx/nginx.conf
+
+2. less — View file page-by-page (scrollable)
+Opens the file so you can scroll up/down.
+Use Space to go down, b to go up, and q to quit.
+Examples:
+less file.txt
+AWS Example: View large log files:
+less /var/log/syslog
+
+3. more — View file page-by-page (forward only)
+Similar to less but only moves forward.
+Use Space to go down, q to quit.
+Examples:
+more file.txt
+AWS Example: Quickly scroll through instructions or README files.
+
+4. head — View the first lines of a file
+Shows the beginning of a file (default is 10 lines).
+Examples:
+head file.txt → Show first 10 lines
+head -n 5 file.txt → Show first 5 lines
+AWS Example: See start of an error log:
+head /var/log/nginx/error.log
+
+5. tail — View the last lines of a file
+Shows the end of a file (default is 10 lines).
+Examples:
+tail file.txt → Show last 10 lines
+tail -n 20 file.txt → Show last 20 lines
+tail -f file.txt → Live follow file changes (great for logs)
+AWS Example: Monitor live application logs:
+tail -f /var/log/nginx/access.log
+
+-------------------------------------------------------------------------------------------
+
+E.File permissions (chmod, chown, ls -l)
+
+1. ls -l — View file permissions
+Lists files with details, including permissions.
+Example:
+bash
+Copy
+Edit
+ls -l file.txt
+Output:
+csharp
+Copy
+Edit
+-rw-r--r--  1 user group  123 Jan 12 10:30 file.txt
+Meaning of the parts:
+-rw-r--r-- → Permissions (r=read, w=write, x=execute)
+First char: - = file, d = directory
+First group (rw-) → Owner permissions
+Second group (r--) → Group permissions
+Third group (r--) → Others (everyone) permissions
+
+
+2. chmod — Change permissions
+Used to grant or remove read, write, execute rights.
+Two ways to set permissions:
+Symbolic mode:
+bash
+Copy
+Edit
+chmod u+x file.sh    # Give execute permission to owner (user)
+chmod g-w file.txt   # Remove write permission from group
+chmod o+r file.txt   # Give read permission to others
+Numeric mode (octal values):
+4 = read, 2 = write, 1 = execute
+Add them for each category: Owner / Group / Others
+rust
+Copy
+Edit
+chmod 755 script.sh  # rwx for owner, rx for group, rx for others
+chmod 644 file.txt   # rw for owner, r for group, r for others
+
+
+3. chown — Change ownership
+Changes the owner and/or group of a file.
+Examples:
+pgsql
+Copy
+Edit
+chown user file.txt        # Change owner to 'user'
+chown user:group file.txt  # Change owner to 'user' and group to 'group'
+chown ec2-user file.txt    # Set file owner to 'ec2-user'
+AWS Example: After uploading a file via root, you might change it to ec2-user so your app can use it.
+
+
+-------------------------------------------------------------------------------------------
+
+F.Understanding absolute vs relative paths
+
+1. Absolute Path
+Always starts from the root directory (/).
+Gives the full address of the file or folder, no matter where you are in the filesystem.
+Examples:
+bash
+Copy
+Edit
+/home/ec2-user/file.txt
+/etc/nginx/nginx.conf
+/var/www/html/index.html
+AWS Example: If you SSH into an EC2 instance and want to edit the Nginx config, you might use:
+bash
+Copy
+Edit
+nano /etc/nginx/nginx.conf
+
+2. Relative Path
+Starts from your current working directory.
+Shorter and depends on where you are right now (pwd).
+Examples:
+bash
+Copy
+Edit
+file.txt             # In the current directory
+../file.txt          # Go up one directory and access file.txt
+project/app/main.py  # Inside a subfolder
+AWS Example: If you’re already in /etc, you can open Nginx config with:
+bash
+Copy
+Edit
+nano nginx/nginx.conf
+instead of typing the full absolute path /etc/nginx/nginx.conf.
