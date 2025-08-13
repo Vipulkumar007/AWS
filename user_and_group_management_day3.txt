@@ -1,0 +1,198 @@
+A.Creating & managing users (useradd, passwd, usermod, deluser)
+
+*Imp - sudo stands for "superuser do" — it lets you run commands with administrator (root) privileges.
+Why it’s needed
+Many Linux actions (like creating users, deleting system files, changing configs) require root access.
+Without sudo, you’d get a "Permission denied" error.
+Example without sudo:
+bash
+useradd john
+Output:
+vbnet
+useradd: Permission denied.
+useradd: cannot lock /etc/passwd; try again later.
+Example with sudo:
+bash
+sudo useradd john
+Output:
+pgsql
+(no error — user created)
+How it works
+sudo temporarily elevates your privileges to root just for that command.
+It asks for your password (not root’s) to confirm you have permission to use it.
+AWS context
+In AWS EC2, the default user (ec2-user on Amazon Linux, ubuntu on Ubuntu) is not root, but is in the sudoers list, so you can run:
+bash
+sudo yum update   # Amazon Linux
+sudo apt update   # Ubuntu
+
+
+1. Creating a New User – useradd
+Command syntax:
+bash
+sudo useradd <username>
+Example:
+bash
+sudo useradd john
+This creates a user john, but:
+It does not set a password yet.
+It may not create a home directory unless you use -m.
+Better practice (with home directory & default shell):
+bash
+sudo useradd -m -s /bin/bash john
+-m → creates /home/john
+-s /bin/bash → sets the shell to bash
+
+2. Setting a User Password – passwd
+Command syntax:
+bash
+sudo passwd <username>
+Example:
+bash
+sudo passwd john
+You will be prompted to enter and confirm a password.
+
+3. Modifying an Existing User – usermod
+Command syntax:
+bash
+sudo usermod [options] <username>
+Common examples:
+Change username
+bash
+sudo usermod -l newname oldname
+Add user to a group
+bash
+sudo usermod -aG sudo john
+(-aG means "append to group")
+Change home directory
+bash
+sudo usermod -d /new/home/path john
+Change shell
+bash
+sudo usermod -s /bin/zsh john
+
+4. Deleting a User – deluser or userdel
+Delete user only (keep home folder)
+bash
+sudo deluser john
+Delete user and home folder
+bash
+sudo deluser --remove-home john
+or
+bash
+sudo userdel -r john
+
+Quick Summary Table
+Command	Purpose	Example
+useradd	Create a user	            sudo useradd -m -s /bin/bash john
+passwd	Set password	            sudo passwd john
+usermod	Modify user	                sudo usermod -aG sudo john
+deluser	Delete user	                sudo deluser --remove-home john
+
+5.Switch user in the same terminal
+su - u <username>
+now if you want to go back to your original user, you can use the exit command.
+exit
+
+-------------------------------------------------------------------------------------------
+
+B.Groups (groupadd, usermod -aG)
+
+1. Creating a Group – groupadd
+Linux:
+bash
+sudo groupadd developers
+This creates a new group named developers.
+Groups are stored in /etc/group.
+AWS reference:
+On an EC2 instance, you might create a group like devops to give specific users shared permissions for files or commands.
+
+2. Adding a User to a Group – usermod -aG
+Linux:
+bash
+sudo usermod -aG developers john
+-aG → Append (a) the user to a group (G) without removing them from existing groups.
+This means john now belongs to both his original group and developers.
+AWS reference:
+On AWS EC2, you can add a user to the sudo group so they can run admin commands:
+bash
+sudo usermod -aG sudo john
+
+3. Checking Group Membership
+Linux:
+bash
+groups john
+Output example:
+yaml
+john : john developers sudo
+
+4. Removing a User from a Group
+Linux:
+bash
+sudo gpasswd -d john developers
+
+Quick Summary Table
+Command	         Purpose	                   Example
+groupadd	     Create a new group	           sudo groupadd developers
+usermod -aG	     Add user to group	           sudo usermod -aG developers john
+groups	View     user’s groups	               groups john
+gpasswd -d	     Remove user from group	       sudo gpasswd -d john developers
+
+-------------------------------------------------------------------------------------------
+
+C.Switching users (su, sudo)
+
+1. Switch Users – su
+Linux:
+bash
+su - <username>
+Example:
+bash
+su - john
+- loads the target user’s full environment (home directory, PATH, etc.).
+You’ll be asked for john’s password.
+To go back, type:
+bash
+exit
+or press Ctrl + D.
+AWS reference:
+In AWS EC2, if you su into another user, that user must exist and have a password set (by default, EC2 users are key-based and may not have passwords until you set them).
+
+2. Run Commands as Another User – sudo
+Linux:
+bash
+sudo <command>
+Example:
+bash
+sudo apt update
+Runs the command as root (administrator).
+You’ll be asked for your own password if you have sudo rights.
+To run as another user (not root):
+bash
+sudo -u <username> <command>
+Example:
+bash
+sudo -u john whoami
+AWS reference:
+On AWS EC2:
+The default login user (ubuntu, ec2-user, etc.) is not root but has sudo rights.
+To switch to root:
+bash
+sudo su -
+This logs you in as root without asking for the root password.
+
+Quick Summary Table
+Command	             Purpose	                                        Example
+su - john	         Switch to john’s account(ask for john’s password)	su - john
+exit	             Return to previous user	                        exit
+sudo	             Run one command as root	                        sudo apt update
+sudo su -	         Become root user	                                sudo su -
+sudo -u john <cmd>	 Run command as another user	                    sudo -u john whoami
+
+-------------------------------------------------------------------------------------------
+
+
+
+
+
+

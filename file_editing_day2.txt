@@ -127,3 +127,5 @@ Extra Tip — Combine Redirection & Pipes
 bash
 ls | grep ".txt" > txt_files.txt
 Filters .txt files from ls output and saves them in txt_files.txt.
+
+--------------------------------------------------------------------------------------------------------------------
