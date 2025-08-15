@@ -1,6 +1,9 @@
+*Day1 -> Linux Basics & File System
+
 A.Directory structure (/home, /var, /etc, /usr, /tmp)
 
-These directories are part of the Linux root directory structure (everything starts from /), and each has a specific job.'/' -> this is root directry
+These directories are part of the Linux root directory structure (everything starts from /), and each has a specific job.  
+'/' -> this is root directry
 
 Linux Directory Structure — Key Folders
 (From the perspective of AWS/Linux server usage)
@@ -70,7 +73,7 @@ cd /etc → Go to the /etc folder
 AWS Example: If you want to edit the SSH configuration, you might:
 cd /etc/ssh
 
-2.pwd — Print Working Directory
+2.pwd — Print Present Working Directory
 Shows the full path of your current location.
 Example:
 pwd
@@ -100,6 +103,7 @@ project/
 └── logo.png
 AWS Example: To see the structure of the Nginx configuration folder:
 tree /etc/nginx
+the tree command does not come pre-installed on AWS EC2 or on linux(not sure). You can install it using the package manager.
 
 
 Quick Tip:
@@ -206,13 +210,9 @@ E.File permissions (chmod, chown, ls -l)
 Lists files with details, including permissions.
 Example:
 bash
-Copy
-Edit
 ls -l file.txt
 Output:
 csharp
-Copy
-Edit
 -rw-r--r--  1 user group  123 Jan 12 10:30 file.txt
 Meaning of the parts:
 -rw-r--r-- → Permissions (r=read, w=write, x=execute)
@@ -227,8 +227,6 @@ Used to grant or remove read, write, execute rights.
 Two ways to set permissions:
 Symbolic mode:
 bash
-Copy
-Edit
 chmod u+x file.sh    # Give execute permission to owner (user)
 chmod g-w file.txt   # Remove write permission from group
 chmod o+r file.txt   # Give read permission to others
@@ -236,8 +234,6 @@ Numeric mode (octal values):
 4 = read, 2 = write, 1 = execute
 Add them for each category: Owner / Group / Others
 rust
-Copy
-Edit
 chmod 755 script.sh  # rwx for owner, rx for group, rx for others
 chmod 644 file.txt   # rw for owner, r for group, r for others
 
@@ -246,13 +242,10 @@ chmod 644 file.txt   # rw for owner, r for group, r for others
 Changes the owner and/or group of a file.
 Examples:
 pgsql
-Copy
-Edit
 chown user file.txt        # Change owner to 'user'
 chown user:group file.txt  # Change owner to 'user' and group to 'group'
 chown ec2-user file.txt    # Set file owner to 'ec2-user'
 AWS Example: After uploading a file via root, you might change it to ec2-user so your app can use it.
-
 
 -------------------------------------------------------------------------------------------
 
@@ -263,15 +256,11 @@ Always starts from the root directory (/).
 Gives the full address of the file or folder, no matter where you are in the filesystem.
 Examples:
 bash
-Copy
-Edit
 /home/ec2-user/file.txt
 /etc/nginx/nginx.conf
 /var/www/html/index.html
 AWS Example: If you SSH into an EC2 instance and want to edit the Nginx config, you might use:
 bash
-Copy
-Edit
 nano /etc/nginx/nginx.conf
 
 2. Relative Path
@@ -279,14 +268,12 @@ Starts from your current working directory.
 Shorter and depends on where you are right now (pwd).
 Examples:
 bash
-Copy
-Edit
 file.txt             # In the current directory
 ../file.txt          # Go up one directory and access file.txt
 project/app/main.py  # Inside a subfolder
 AWS Example: If you’re already in /etc, you can open Nginx config with:
 bash
-Copy
-Edit
 nano nginx/nginx.conf
 instead of typing the full absolute path /etc/nginx/nginx.conf.
+
+----------------------------------------------------------------------------------------------------------------

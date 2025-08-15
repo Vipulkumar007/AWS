@@ -1,3 +1,5 @@
+*Day 2 -> File editing
+
 A.Using nano or vim to edit configuration files
 1.nano — Beginner-friendly text editor
 Simple to use and ideal if you’re new.
@@ -128,4 +130,4 @@ bash
 ls | grep ".txt" > txt_files.txt
 Filters .txt files from ls output and saves them in txt_files.txt.
 
---------------------------------------------------------------------------------------------------------------------
+-------------------------------------------------------------------------------------------

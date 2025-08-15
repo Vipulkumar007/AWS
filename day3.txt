@@ -1,3 +1,5 @@
+*Day3 -> User & Group Management
+
 A.Creating & managing users (useradd, passwd, usermod, deluser)
 
 *Imp - sudo stands for "superuser do" — it lets you run commands with administrator (root) privileges.
@@ -191,7 +193,53 @@ sudo -u john <cmd>	 Run command as another user	                    sudo -u john
 
 -------------------------------------------------------------------------------------------
 
+D.Understanding root privileges
 
+1. What is Root in Linux?
+The root user is the superuser — it has unlimited control over the system.
+It can:
+Create, delete, or modify any file (even system files).
+Install/remove software.
+Change permissions for any file or user.
+Add, remove, or modify users and groups.
+Think of it as the "God mode" account in Linux.
+
+2. Why Root Privileges Matter
+Many system-level changes (e.g., installing packages, editing /etc/hosts) require root.
+Without root, you’ll see "Permission denied".
+Example without root:
+apt update
+# Output: Permission denied
+Example with root privileges:
+sudo apt update
+
+3. How to Get Root Privileges
+There are two main ways:
+a. Use sudo
+Run a single command as root:
+sudo <command>
+Example:
+sudo apt install nginx
+Requires your own password (if your account is in sudoers group).
+b.  Switch to Root User
+sudo su -
+su - → start a root shell (full root environment).
+You stay as root until you type exit.
+
+4. AWS Reference
+On AWS EC2, you don’t log in directly as root for security reasons.
+Default user (ec2-user or ubuntu) has sudo privileges.
+To get root access:
+sudo su -
+Some AWS AMIs disable direct root SSH login to prevent attacks.
+
+5. Risks of Root
+One wrong command can break the entire OS.
+Example:
+sudo rm -rf /
+Deletes everything on the system — unrecoverable.
+
+-----------------------------------------------------------------------------------------------
 
 
 
